@@ -1,6 +1,20 @@
-langchain-core==0.1.22
-langchain-community==0.0.20
-langsmith==0.0.87
-langchain-openai==0.0.5
-langgraph==0.0.10
+# Updated 2026-12-01 for CVE-2025-68664 (LangChain lc-key serialization
+# injection in dumps()/dumpd(); fixed upstream in langchain-core 0.3.81 and
+# 1.2.5). Old pins were langchain-core==0.1.22 / langchain-community==0.0.20 /
+# langsmith==0.0.87 / langchain-openai==0.0.5 / langgraph==0.0.10 — all inside
+# the affected ranges.
+#
+# Requires Python >= 3.12 (common_utils/helper.py uses 3.12 f-string syntax).
+# langchain-community is pinned to 0.4.2 rather than the 0.2.x floor because
+# 0.2.x requires langchain-core<0.3 and therefore cannot co-exist with the
+# fixed 1.x core line.
+langchain-core==1.8.5
+langchain-community==0.4.2
+langsmith==0.16.4
+langchain-openai==1.8.5
+langgraph==1.2.25
+langchain-anthropic==1.7.13
+langchain-ollama==1.2.0
 google-generativeai==0.8.4
+openai==3.62.2
+ipython==9.19.1
